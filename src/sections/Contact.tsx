@@ -26,7 +26,8 @@ function ContactRow({ term, children }: { term: string; children: ReactNode }) {
   );
 }
 
-const rowLink = 'inline-flex items-center gap-1 underline decoration-paper/30 underline-offset-[3px] hover:decoration-paper';
+const rowLink =
+  'nudge inline-flex items-center gap-1 underline decoration-paper/30 underline-offset-[3px] transition-colors hover:decoration-paper';
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sent-direct' | 'sent-mailto'>('idle');
@@ -74,19 +75,19 @@ export default function Contact() {
             <p className="text-[14px] text-paper/60">Email is the fastest way to reach me.</p>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="mt-2 inline-block break-all font-serif text-[clamp(1.3rem,4.6vw,1.85rem)] leading-tight underline decoration-paper/30 decoration-1 underline-offset-[6px] hover:decoration-paper"
+              className="mt-2 inline-block break-all font-serif text-[clamp(1.3rem,4.6vw,1.85rem)] leading-tight underline decoration-paper/30 decoration-1 underline-offset-[6px] transition-colors hover:decoration-paper"
             >
               {personalInfo.email}
             </a>
 
             <dl className="mt-10 border-t border-paper/15">
               <ContactRow term="LinkedIn">
-                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className={rowLink}>
+                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className={`${rowLink} nudge-out`}>
                   kim-malicdem <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </ContactRow>
               <ContactRow term="Resume">
-                <a href={personalInfo.resumeUrl} download className={rowLink}>
+                <a href={personalInfo.resumeUrl} download className={`${rowLink} nudge-down`}>
                   Download PDF <Download size={14} aria-hidden="true" />
                 </a>
               </ContactRow>

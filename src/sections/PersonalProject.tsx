@@ -4,6 +4,7 @@ import { personalProject as project } from '../data/portfolio';
 import Lightbox from '../components/Lightbox';
 import SectionHeader from '../components/SectionHeader';
 import ScoreChart from '../components/ScoreChart';
+import { delay } from '../lib/useReveal';
 
 function Row({ term, children }: { term: string; children: ReactNode }) {
   return (
@@ -28,12 +29,12 @@ export default function PersonalProject() {
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[15px]">
           <span className="text-ink-muted">{project.tools.join(' · ')}</span>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-link nudge nudge-out inline-flex items-center gap-1">
               {liveHost} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           )}
           {project.repoUrl && (
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-link nudge nudge-out inline-flex items-center gap-1">
               Source code <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           )}
@@ -71,11 +72,11 @@ export default function PersonalProject() {
       <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
         {project.images.map((img, i) => (
           <li key={img.src}>
-            <figure>
+            <figure data-reveal="rise" style={delay(i * 70)}>
               <button
                 type="button"
                 onClick={() => setOpenIndex(i)}
-                className="block w-full cursor-zoom-in bg-ink"
+                className="lift-trigger block w-full cursor-zoom-in"
                 aria-label={`Enlarge screen ${i + 1}: ${img.caption}`}
               >
                 <img
@@ -84,7 +85,7 @@ export default function PersonalProject() {
                   width={720}
                   height={1280}
                   loading="lazy"
-                  className="h-auto w-full transition-opacity hover:opacity-90"
+                  className="lift h-auto w-full bg-ink"
                 />
               </button>
               <figcaption className="mt-2.5 flex gap-2 text-[14px] text-ink-soft">

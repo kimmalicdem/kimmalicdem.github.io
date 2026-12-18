@@ -71,7 +71,7 @@ export default function Lightbox({ items, index, noun, onClose, onNavigate }: Li
       role="dialog"
       aria-modal="true"
       aria-label={`${item.title}, ${noun} ${index + 1} of ${items.length}`}
-      className="on-dark fixed inset-0 z-[100] flex flex-col bg-[#0E0F11] text-paper"
+      className="overlay-open on-dark fixed inset-0 z-[100] flex flex-col bg-[#0E0F11] text-paper"
       onClick={onClose}
     >
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8" onClick={(e) => e.stopPropagation()}>
@@ -85,7 +85,7 @@ export default function Lightbox({ items, index, noun, onClose, onNavigate }: Li
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[3px] border border-paper/25 px-3 text-[14px] hover:border-paper/60"
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[3px] border border-paper/25 px-3 text-[14px] transition-colors hover:border-paper/60"
         >
           <X size={16} aria-hidden="true" /> Close
         </button>
@@ -93,10 +93,11 @@ export default function Lightbox({ items, index, noun, onClose, onNavigate }: Li
 
       <div className="flex min-h-0 flex-1 items-center justify-center px-4 sm:px-8">
         <img
+          key={item.src}
           src={item.src}
           alt={item.alt}
           onClick={(e) => e.stopPropagation()}
-          className="max-h-full max-w-full object-contain"
+          className="zoom-open max-h-full max-w-full object-contain"
         />
       </div>
 
@@ -105,14 +106,14 @@ export default function Lightbox({ items, index, noun, onClose, onNavigate }: Li
           <button
             type="button"
             onClick={prev}
-            className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-paper/25 px-4 text-[14px] hover:border-paper/60"
+            className="nudge nudge-left inline-flex h-10 items-center gap-2 rounded-[3px] border border-paper/25 px-4 text-[14px] transition-colors hover:border-paper/60"
           >
             <ArrowLeft size={16} aria-hidden="true" /> Previous
           </button>
           <button
             type="button"
             onClick={next}
-            className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-paper/25 px-4 text-[14px] hover:border-paper/60"
+            className="nudge nudge-right inline-flex h-10 items-center gap-2 rounded-[3px] border border-paper/25 px-4 text-[14px] transition-colors hover:border-paper/60"
           >
             Next <ArrowRight size={16} aria-hidden="true" />
           </button>

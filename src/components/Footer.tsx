@@ -10,7 +10,7 @@ export default function Footer() {
         <p>
           © {year} {personalInfo.name}
         </p>
-        <a href="#home" className="inline-flex items-center gap-1.5 hover:text-paper">
+        <a href="#home" className="nudge nudge-up inline-flex items-center gap-1.5 transition-colors hover:text-paper">
           Back to top <ArrowUp size={14} aria-hidden="true" />
         </a>
         </div>

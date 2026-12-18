@@ -1,4 +1,5 @@
 import type { ScoreCategory } from '../types';
+import { delay } from '../lib/useReveal';
 
 interface ScoreChartProps {
   rows: ScoreCategory[];
@@ -37,7 +38,7 @@ export default function ScoreChart({ rows }: ScoreChartProps) {
         </tr>
       </thead>
       <tbody>
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const pct = Math.round((r.score / r.max) * 100);
           return (
             <tr
@@ -49,13 +50,13 @@ export default function ScoreChart({ rows }: ScoreChartProps) {
                 {r.category}
               </th>
               <td aria-hidden="true" className="w-[42%] py-3 sm:w-[46%]">
-                <div className="relative h-3">
+                <div data-reveal="bar" style={delay(i * 60)} className="relative h-3">
                   <div
                     className="absolute inset-y-0 left-0 rounded-r-[4px] bg-accent-track"
                     style={{ width: `${(r.max / scale) * 100}%` }}
                   />
                   <div
-                    className="absolute inset-y-0 left-0 rounded-r-[4px] bg-accent"
+                    className="bar-fill absolute inset-y-0 left-0 rounded-r-[4px] bg-accent"
                     style={{ width: `${(r.score / scale) * 100}%` }}
                   />
                   <span

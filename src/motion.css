@@ -1,0 +1,215 @@
+/*
+ * All motion on the site lives in this file. It is deliberately quiet: things
+ * settle in once, the chart draws itself, and controls answer the pointer.
+ *
+ * Hidden starting states exist only on screen, only when the visitor has not asked
+ * for reduced motion, and only once useReveal() has run, so content is never lost
+ * in print, with reduced motion, or if the script fails.
+ */
+:root {
+  --ease-settle: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --rise: 12px;
+}
+
+/* Experience timeline: a static rail by default, scroll-filled where supported. */
+.timeline-fill {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes zoom-open {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@keyframes timeline-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes timeline-dot {
+  from {
+    background-color: #f4f3ef;
+    border-color: #b9b5aa;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Page load: the hero reads in order, name first. */
+  .enter {
+    animation: enter 600ms var(--ease-settle) var(--delay, 0ms) backwards;
+  }
+  .enter-fade {
+    animation: fade 700ms ease-out var(--delay, 0ms) backwards;
+  }
+  .menu-open {
+    animation: menu-open 180ms ease-out;
+  }
+  .overlay-open {
+    animation: fade 160ms ease-out;
+  }
+  .zoom-open {
+    animation: zoom-open 220ms var(--ease-settle);
+  }
+
+  /* Scroll reveals: each plays once, the first time it enters the viewport. */
+  [data-reveal='rise'],
+  [data-reveal='section'] > * {
+    transition:
+      opacity 560ms ease-out var(--delay, 0ms),
+      transform 560ms var(--ease-settle) var(--delay, 0ms);
+  }
+  [data-reveal='section'] > .section-rule {
+    transition: transform 800ms var(--ease-settle);
+  }
+  [data-reveal='bar'] > .bar-fill {
+    clip-path: inset(0 0 0 0); /* not `none`: that can't be animated to */
+    transition: clip-path 800ms var(--ease-settle) var(--delay, 0ms);
+  }
+
+  .reveal-ready [data-reveal='rise']:not([data-seen]),
+  .reveal-ready [data-reveal='section']:not([data-seen]) > * {
+    opacity: 0;
+    transform: translateY(var(--rise));
+    transition: none;
+  }
+  .reveal-ready [data-reveal='section']:not([data-seen]) > .section-rule {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  .reveal-ready [data-reveal='bar']:not([data-seen]) > .bar-fill {
+    clip-path: inset(0 100% 0 0);
+    transition: none;
+  }
+  /* Keyboard focus never lands on something invisible. */
+  .reveal-ready [data-reveal='rise']:not([data-seen]):focus-within {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The rail fills, and each dot switches on, as it passes 60% of the viewport. */
+  @supports (animation-timeline: view()) {
+    .timeline-fill {
+      animation: timeline-fill linear both;
+      animation-timeline: view(block 60% 40%);
+    }
+    .timeline-dot {
+      animation: timeline-dot linear both;
+      animation-timeline: view(block 60% 40%);
+    }
+  }
+}
+
+/*
+ * Dashboards: one exhibit per scroll step. The stage sticks under the header while the
+ * taller track scrolls past, and the panels, stacked in one grid cell, swap in place.
+ * Only where a whole exhibit fits on screen; otherwise the list stacks normally.
+ */
+@media screen and (min-width: 1200px) and (min-height: 620px) and (prefers-reduced-motion: no-preference),
+  screen and (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .showcase {
+    --stage: calc(100vh - 4rem);
+    --step: 60vh;
+    height: calc(var(--stage) + (var(--count) - 1) * var(--step));
+  }
+  .showcase-stage {
+    position: sticky;
+    top: 4rem;
+    height: var(--stage);
+    padding-top: 1.75rem;
+    --shot-max: min(36rem, calc(100vh - 4rem - 9.5rem));
+  }
+  .showcase-index {
+    display: grid;
+  }
+  .showcase-panels {
+    display: grid;
+    margin-top: 2rem;
+  }
+  .showcase-panel {
+    grid-area: 1 / 1;
+    align-self: start;
+    border: 0;
+    padding: 0;
+    transition:
+      opacity 320ms ease-out 120ms,
+      transform 460ms var(--ease-settle) 120ms;
+  }
+  /* The old exhibit clears quickly so two descriptions never overlap legibly. */
+  .showcase-panel:not([data-state='active']) {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 140ms, 140ms;
+    transition-delay: 0ms;
+  }
+  .showcase-panel[data-state='before'] {
+    transform: translateY(-16px);
+  }
+  .showcase-panel[data-state='after'] {
+    transform: translateY(16px);
+  }
+}
+
+/* Icons lean the way the link goes. */
+.nudge svg {
+  transition: transform 160ms ease-out;
+}
+/* Exhibit images lift slightly off their mat to say "this opens". */
+.lift {
+  transition:
+    transform 220ms var(--ease-settle),
+    box-shadow 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .nudge:hover svg {
+      transform: translate(var(--nudge-x, 0), var(--nudge-y, 0));
+    }
+    .lift-trigger:hover .lift {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px -10px rgba(21, 23, 26, 0.35);
+    }
+  }
+  .nudge:focus-visible svg {
+    transform: translate(var(--nudge-x, 0), var(--nudge-y, 0));
+  }
+  .lift-trigger:focus-visible .lift {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px -10px rgba(21, 23, 26, 0.35);
+  }
+}
+.nudge-down {
+  --nudge-y: 2px;
+}
+.nudge-up {
+  --nudge-y: -2px;
+}
+.nudge-out {
+  --nudge-x: 2px;
+  --nudge-y: -2px;
+}
+.nudge-left {
+  --nudge-x: -2px;
+}
+.nudge-right {
+  --nudge-x: 2px;
+}

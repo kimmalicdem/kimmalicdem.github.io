@@ -19,15 +19,28 @@ reserved for data marks, active states, and links. Type roles are fixed:
 
 Design tokens live in `tailwind.config.js` (`paper`, `ink`, `rule`, `accent`) and the
 shared component classes in `src/index.css`. There are no gradients, glows, glass cards,
-icon tiles, or entrance animations, and every number on the page comes from the resume
-or a screenshot.
+or icon tiles, and every number on the page comes from the resume or a screenshot.
+
+### Motion
+
+Motion is kept quiet and lives in one file, `src/motion.css`, with no animation library:
+
+- The hero settles in once on load; section rules draw in and exhibits rise on first view
+- Dashboards pin on larger screens and change one exhibit per scroll step
+  (`src/lib/usePinnedSteps.ts`); on phones and short windows they stack as a normal list.
+  Adjust `--step` in `.showcase` to change how much scrolling each exhibit takes
+- The Comp Score bars grow to their value, and the Experience rail fills as you read
+- Hover and focus: exhibits lift slightly, icons lean the way the link goes
+
+Scrolling is never hijacked. With reduced motion, in print, or if the script fails, all
+content is shown in its final state.
 
 ## Features
 
 - Sticky navigation with active-section underline, a mobile menu, and a resume download
 - "Measured results" row of resume figures, each labeled with the role it came from
-- Dashboards presented as numbered exhibits, each with period, context, and what it
-  tracks, plus a keyboard-accessible lightbox (Esc closes, ←/→ navigate, focus is
+- Dashboards presented as numbered exhibits, one per scroll step with a clickable index,
+  each with period, context, and what it tracks, plus a keyboard-accessible lightbox (Esc closes, ←/→ navigate, focus is
   trapped and returned to the opener)
 - Independent-project case study (Problem → Data → Approach → Result) with a chart of
   how the Comp Score is built; the chart is a real HTML table, so it doubles as its own
@@ -66,7 +79,8 @@ webportfolio/
 │   ├── types/index.ts
 │   ├── App.tsx
 │   ├── main.tsx
-│   └── index.css
+│   ├── index.css
+│   └── motion.css                # all animation and hover motion
 ├── index.html
 ├── vite.config.ts
 ├── tailwind.config.js

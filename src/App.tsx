@@ -7,8 +7,11 @@ import PersonalProject from './sections/PersonalProject';
 import Experience from './sections/Experience';
 import Capabilities from './sections/Capabilities';
 import Contact from './sections/Contact';
+import { useReveal } from './lib/useReveal';
 
 export default function App() {
+  useReveal();
+
   return (
     <>
       <a

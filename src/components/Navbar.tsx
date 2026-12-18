@@ -57,10 +57,10 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`flex h-16 items-center border-b-2 text-[14.5px] transition-colors ${
+                    className={`relative flex h-16 items-center text-[14.5px] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:transition-transform after:duration-200 after:ease-out ${
                       isActive
-                        ? 'border-accent text-ink'
-                        : 'border-transparent text-ink-soft hover:text-ink'
+                        ? 'text-ink after:bg-accent'
+                        : 'text-ink-soft after:scale-x-0 after:bg-ink/30 hover:text-ink hover:after:scale-x-100'
                     }`}
                   >
                     {link.label}
@@ -72,7 +72,7 @@ export default function Navbar() {
           <a
             href={personalInfo.resumeUrl}
             download
-            className="inline-flex h-9 items-center gap-2 rounded-[3px] border border-ink/70 px-3.5 text-[14px] font-medium transition-colors hover:bg-ink hover:text-paper"
+            className="nudge nudge-down inline-flex h-9 items-center gap-2 rounded-[3px] border border-ink/70 px-3.5 text-[14px] font-medium transition-colors hover:bg-ink hover:text-paper"
           >
             Resume <Download size={15} aria-hidden="true" />
           </a>
@@ -91,7 +91,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-rule bg-paper lg:hidden">
+        <div id="mobile-menu" className="menu-open border-t border-rule bg-paper lg:hidden">
           <ul className="page py-2">
             {navLinks.map((link) => (
               <li key={link.href} className="border-b border-rule last:border-b-0">
@@ -109,7 +109,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="py-4">
-              <a href={personalInfo.resumeUrl} download className="btn-secondary w-full justify-center">
+              <a href={personalInfo.resumeUrl} download className="btn-secondary nudge nudge-down w-full justify-center">
                 Download resume (PDF) <Download size={16} aria-hidden="true" />
               </a>
             </li>

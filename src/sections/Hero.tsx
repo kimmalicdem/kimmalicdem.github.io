@@ -1,5 +1,6 @@
 import { ArrowDown, Download } from 'lucide-react';
 import { personalInfo, contactConfig, keyFigures } from '../data/portfolio';
+import { delay } from '../lib/useReveal';
 
 /** Border classes for a 2-column (mobile) / 4-column (desktop) figure grid. */
 function figureCellClass(i: number) {
@@ -13,32 +14,32 @@ export default function Hero() {
     <section id="home" className="page pb-8 pt-12 sm:pt-16 lg:pb-10 lg:pt-20">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
-          <h1 className="font-serif text-[clamp(2.75rem,7vw,4.75rem)] font-normal leading-[1.02] tracking-[-0.02em]">
+          <h1 className="enter font-serif text-[clamp(2.75rem,7vw,4.75rem)] font-normal leading-[1.02] tracking-[-0.02em]">
             Kim Oliver Malicdem
           </h1>
-          <p className="mt-4 text-[19px] text-ink sm:text-xl">
+          <p style={delay(70)} className="enter mt-4 text-[19px] text-ink sm:text-xl">
             {personalInfo.title}
             <span className="text-ink-muted"> · {personalInfo.specialty}</span>
           </p>
 
-          <p className="mt-8 max-w-[36rem] text-[1.2rem] leading-[1.6] text-ink-soft sm:text-[1.3rem]">
+          <p style={delay(140)} className="enter mt-8 max-w-[36rem] text-[1.2rem] leading-[1.6] text-ink-soft sm:text-[1.3rem]">
             {personalInfo.summary}
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#dashboards" className="btn-primary">
+          <div style={delay(210)} className="enter mt-9 flex flex-wrap gap-3">
+            <a href="#dashboards" className="btn-primary nudge nudge-down">
               View dashboards <ArrowDown size={16} aria-hidden="true" />
             </a>
-            <a href={personalInfo.resumeUrl} download className="btn-secondary">
+            <a href={personalInfo.resumeUrl} download className="btn-secondary nudge nudge-down">
               Download resume (PDF) <Download size={16} aria-hidden="true" />
             </a>
           </div>
 
-          <p className="mt-6 max-w-[36rem] text-[15px] text-ink-muted">{contactConfig.availability}</p>
+          <p style={delay(280)} className="enter mt-6 max-w-[36rem] text-[15px] text-ink-muted">{contactConfig.availability}</p>
         </div>
 
         {personalInfo.photo && (
-          <div className="lg:col-span-4">
+          <div style={delay(140)} className="enter-fade lg:col-span-4">
             <img
               src={personalInfo.photo}
               alt={`Portrait of ${personalInfo.name}`}
@@ -57,11 +58,13 @@ export default function Hero() {
         <ul className="mt-2 grid grid-cols-2 border-b border-rule lg:grid-cols-4">
           {keyFigures.map((figure, i) => (
             <li key={figure.value} className={`border-rule py-6 ${figureCellClass(i)}`}>
-              <p className="text-[2.25rem] font-semibold leading-none tracking-[-0.02em] sm:text-[2.75rem]">
-                {figure.value}
-              </p>
-              <p className="mt-3 text-[15px] leading-snug text-ink-soft">{figure.label}</p>
-              <p className="meta mt-4">{figure.source}</p>
+              <div data-reveal="rise" style={delay(i * 70)}>
+                <p className="text-[2.25rem] font-semibold leading-none tracking-[-0.02em] sm:text-[2.75rem]">
+                  {figure.value}
+                </p>
+                <p className="mt-3 text-[15px] leading-snug text-ink-soft">{figure.label}</p>
+                <p className="meta mt-4">{figure.source}</p>
+              </div>
             </li>
           ))}
         </ul>
