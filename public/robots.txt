@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malicdemkimoliver-sketch.github.io/webportfolio/sitemap.xml
+Sitemap: https://kimmalicdem.github.io/sitemap.xml

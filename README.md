@@ -136,9 +136,9 @@ git push -u origin main
 
 This project is already configured for:
 
-- GitHub username: `malicdemkimoliver-sketch`
-- Repository: `webportfolio`
-- Repository URL: `https://github.com/malicdemkimoliver-sketch/webportfolio`
+- GitHub username: `kimmalicdem`
+- Repository: `kimmalicdem.github.io`
+- Repository URL: `https://github.com/kimmalicdem/kimmalicdem.github.io`
 
 ## GitHub Pages activation
 
@@ -148,35 +148,34 @@ This project is already configured for:
 4. Push to `main` (or re-run the workflow from the **Actions** tab). The included
    `.github/workflows/deploy.yml` will build the site and deploy it automatically.
 5. Your site will be live at:
-   `https://malicdemkimoliver-sketch.github.io/webportfolio/`
+   `https://kimmalicdem.github.io/`
 
 ## Changing the base path
 
-This project is configured to deploy to a **project site**
-(`username.github.io/REPOSITORY_NAME/`). The base path is set in `vite.config.ts`:
+This project is configured to deploy to a **user root site** (`https://username.github.io/`,
+using a repo literally named `username.github.io`). The base path is set in `vite.config.ts`:
 
 ```ts
-base: process.env.NODE_ENV === 'production' ? '/webportfolio/' : '/',
+base: '/',
 ```
 
-- If you rename the repository, update `/webportfolio/` to match the new repo name.
-- If you deploy to a **user/organization root site**
-  (`https://username.github.io/`, using a repo literally named `username.github.io`),
-  change the production base to `'/'` instead.
+- If you rename the repository to anything else, the site moves to
+  `https://username.github.io/REPOSITORY_NAME/`, so change the base to `'/REPOSITORY_NAME/'`.
 
 ## Custom domain
 
-1. Add a `CNAME` file inside `public/` containing your domain, e.g. `example.com`.
-2. In **Settings → Pages**, add the same custom domain and enable **Enforce HTTPS**.
-3. At your DNS provider, point the domain at GitHub Pages (an `A`/`ALIAS` record to
-   GitHub's IPs, or a `CNAME` record to `malicdemkimoliver-sketch.github.io` for a
-   subdomain).
-4. When using a custom domain at the root, set `base: '/'` in `vite.config.ts`.
+1. In **Settings → Pages**, add your custom domain. No `CNAME` file is needed, because
+   GitHub ignores it when deploying from a GitHub Actions workflow.
+2. At your DNS provider, point the domain at GitHub Pages (an `A`/`ALIAS` record to
+   GitHub's IPs, or a `CNAME` record to `kimmalicdem.github.io` for a subdomain).
+3. Once the DNS check passes, enable **Enforce HTTPS**.
+4. Keep `base: '/'` in `vite.config.ts`, and update the site URL in `index.html`,
+   `public/robots.txt`, and `public/sitemap.xml`.
 
 ## Deployment troubleshooting
 
 - **Blank page after deploy / assets 404**: the `base` in `vite.config.ts` doesn't match
-  your repository name. Update it and push again.
+  the address the site is served from. Update it and push again.
 - **Workflow fails on `npm ci`**: make sure `package-lock.json` is committed.
 - **Pages shows an old version**: check the **Actions** tab — the latest run must finish
   successfully before Pages updates.
@@ -186,7 +185,7 @@ base: process.env.NODE_ENV === 'production' ? '/webportfolio/' : '/',
 ## Validation checklist
 
 - [x] `npm run build` succeeds with no TypeScript errors
-- [x] GitHub Pages asset paths resolve under `/webportfolio/`
+- [x] GitHub Pages asset paths resolve under `/`
 - [x] Resume downloads from `public/resume.pdf`
 - [x] All four dashboard images and four personal-project images load
 - [x] Image lightbox opens, zooms via full-resolution view, closes on Escape/outside
