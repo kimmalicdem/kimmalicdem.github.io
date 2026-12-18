@@ -1,13 +1,7 @@
 import { ArrowDown, Download } from 'lucide-react';
-import { personalInfo, contactConfig, keyFigures } from '../data/portfolio';
+import { personalInfo, contactConfig } from '../data/portfolio';
+import KeyFigures from '../components/KeyFigures';
 import { delay } from '../lib/useReveal';
-
-/** Border classes for a 2-column (mobile) / 4-column (desktop) figure grid. */
-function figureCellClass(i: number) {
-  const mobile = [i % 2 === 1 ? 'border-l pl-5' : 'pr-5', i >= 2 ? 'border-t' : ''];
-  const desktop = ['lg:border-t-0', i > 0 ? 'lg:border-l lg:pl-6' : 'lg:pl-0', 'lg:pr-6'];
-  return [...mobile, ...desktop].join(' ');
-}
 
 export default function Hero() {
   return (
@@ -51,24 +45,7 @@ export default function Hero() {
         )}
       </div>
 
-      <section aria-labelledby="figures-title" className="mt-16 lg:mt-20">
-        <h2 id="figures-title" className="border-t-2 border-ink pt-3 text-[15px] font-semibold">
-          Measured results
-        </h2>
-        <ul className="mt-2 grid grid-cols-2 border-b border-rule lg:grid-cols-4">
-          {keyFigures.map((figure, i) => (
-            <li key={figure.value} className={`border-rule py-6 ${figureCellClass(i)}`}>
-              <div data-reveal="rise" style={delay(i * 70)}>
-                <p className="text-[2.25rem] font-semibold leading-none tracking-[-0.02em] sm:text-[2.75rem]">
-                  {figure.value}
-                </p>
-                <p className="mt-3 text-[15px] leading-snug text-ink-soft">{figure.label}</p>
-                <p className="meta mt-4">{figure.source}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <KeyFigures />
     </section>
   );
 }

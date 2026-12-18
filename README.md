@@ -26,6 +26,8 @@ or icon tiles, and every number on the page comes from the resume or a screensho
 Motion is kept quiet and lives in one file, `src/motion.css`, with no animation library:
 
 - The hero settles in once on load; section rules draw in and exhibits rise on first view
+- Measured results play one after another: the number rolls up, then its before/after bars (or
+  100 squares) move to the result. Hovering one replays it and quiets the others
 - Dashboards pin on larger screens and change one exhibit per scroll step
   (`src/lib/usePinnedSteps.ts`); on phones and short windows they stack as a normal list.
   Adjust `--step` in `.showcase` to change how much scrolling each exhibit takes
@@ -40,7 +42,8 @@ content is shown in its final state.
 ## Features
 
 - Sticky navigation with active-section underline, a mobile menu, and a resume download
-- "Measured results" row of resume figures, each labeled with the role it came from
+- "Measured results" row of resume figures, each headed by the strength it shows, with a small
+  to-scale chart and the role it came from (`keyFigures` in `src/data/portfolio.ts`)
 - Dashboards presented as numbered exhibits, one per scroll step with a clickable index,
   each with period, context, and what it tracks, plus a keyboard-accessible lightbox (Esc closes, ←/→ navigate, focus is
   trapped and returned to the opener)

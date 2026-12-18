@@ -17,6 +17,37 @@
   transform-origin: top;
 }
 
+/*
+ * Key figures: final state of the "After" bar and its range. Clipping rather than scaling
+ * keeps the rounded end its true shape while the length changes.
+ */
+.change-fill {
+  clip-path: inset(0 calc(100% - var(--to)) 0 0 round 0 4px 4px 0);
+}
+.change-range {
+  clip-path: inset(0 calc(100% - var(--to-max)) 0 calc(var(--to) + 2px) round 0 4px 4px 0);
+}
+
+@keyframes value-roll {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes change-fill {
+  from {
+    clip-path: inset(0 calc(100% - var(--from)) 0 0 round 0 4px 4px 0);
+  }
+}
+@keyframes change-range {
+  from {
+    clip-path: inset(0 calc(100% - var(--to) - 2px) 0 calc(var(--to) + 2px) round 0 4px 4px 0);
+  }
+}
+@keyframes count-square {
+  from {
+    opacity: 0.18;
+  }
+}
 @keyframes enter {
   from {
     opacity: 0;
@@ -104,6 +135,52 @@
     clip-path: inset(0 100% 0 0);
     transition: none;
   }
+  /*
+   * Key figures play one after another, so each result gets its moment: the number rolls
+   * up, the bars sit equal for a beat, then "After" moves to where the work took it.
+   */
+  .figure:nth-child(even) {
+    --delay: 300ms;
+  }
+  @media (min-width: 1024px) {
+    .figure:nth-child(2) {
+      --delay: 350ms;
+    }
+    .figure:nth-child(3) {
+      --delay: 700ms;
+    }
+    .figure:nth-child(4) {
+      --delay: 1050ms;
+    }
+  }
+  .chart-replay {
+    --delay: 0ms;
+  }
+  [data-reveal='value'][data-seen] > span {
+    animation: value-roll 700ms var(--ease-settle) var(--delay, 0ms) backwards;
+  }
+  [data-reveal='chart'][data-seen] .change-fill {
+    animation: change-fill 1100ms var(--ease-settle) calc(var(--delay, 0ms) + 350ms) backwards;
+  }
+  [data-reveal='chart'][data-seen] .change-range {
+    animation: change-range 450ms var(--ease-settle) calc(var(--delay, 0ms) + 1150ms) backwards;
+  }
+  [data-reveal='chart'][data-seen] .count-square {
+    animation: count-square 220ms ease-out calc(var(--delay, 0ms) + 350ms + var(--n) * 9ms) backwards;
+  }
+  .reveal-ready [data-reveal='value']:not([data-seen]) > span {
+    transform: translateY(105%);
+  }
+  .reveal-ready [data-reveal='chart']:not([data-seen]) .change-fill {
+    clip-path: inset(0 calc(100% - var(--from)) 0 0 round 0 4px 4px 0);
+  }
+  .reveal-ready [data-reveal='chart']:not([data-seen]) .change-range {
+    opacity: 0;
+  }
+  .reveal-ready [data-reveal='chart']:not([data-seen]) .count-square {
+    opacity: 0.18;
+  }
+
   /* Keyboard focus never lands on something invisible. */
   .reveal-ready [data-reveal='rise']:not([data-seen]):focus-within {
     opacity: 1;
@@ -178,6 +255,16 @@
   }
   .showcase-panel[data-state='after'] {
     transform: translateY(16px);
+  }
+}
+
+/* Pointing at one result quiets the others (and replays its chart, see KeyFigures). */
+.figure {
+  transition: opacity 220ms ease-out;
+}
+@media (hover: hover) {
+  .figures:hover .figure:not(:hover) {
+    opacity: 0.5;
   }
 }
 

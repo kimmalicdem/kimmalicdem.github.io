@@ -70,24 +70,32 @@ export const navLinks: NavLink[] = [
  */
 export const keyFigures: KeyFigure[] = [
   {
+    strength: 'Reporting automation',
     value: '30%',
     label: 'less manual reporting time, about 10 hours a week, after automating recurring reports in Python',
     source: 'Central One PH, 2024',
+    chart: { kind: 'change', measure: 'Manual reporting time', before: 100, after: 70 },
   },
   {
+    strength: 'Fraud and risk detection',
     value: '40–50%',
     label: 'reduction in fraud-related losses through behavioral and transaction-pattern review',
     source: 'Aurora Holdings, 2025–',
+    chart: { kind: 'change', measure: 'Fraud losses, as a range', before: 100, after: 50, afterMax: 60 },
   },
   {
+    strength: 'Risk scoring',
     value: '+20%',
     label: 'fraud detection accuracy after refining the risk-scoring criteria',
     source: 'Aurora Holdings, 2025–',
+    chart: { kind: 'change', measure: 'Detection accuracy', before: 100, after: 120 },
   },
   {
+    strength: 'SQL and Python analysis',
     value: '10K+',
     label: 'rows of transaction data analyzed daily in SQL and Python',
     source: 'Central One PH, 2024',
+    chart: { kind: 'count', measure: '1 square = 100 rows a day' },
   },
 ];
 

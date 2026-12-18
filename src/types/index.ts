@@ -5,9 +5,23 @@ export interface NavLink {
 
 /** A headline result from a past role. Every figure must come from the resume. */
 export interface KeyFigure {
+  /** The strength this result demonstrates. */
+  strength: string;
   value: string;
   label: string;
   source: string;
+  chart:
+    | {
+        /** Before/after bars, indexed so that before = 100. */
+        kind: 'change';
+        measure: string;
+        before: 100;
+        after: number;
+        /** Upper end of the "after" value when the result is a range. */
+        afterMax?: number;
+      }
+    /** 100 squares; `measure` says what one square stands for. */
+    | { kind: 'count'; measure: string };
 }
 
 export interface Service {
