@@ -4,30 +4,46 @@ A responsive, single-page portfolio for a Business Intelligence and Data Analyti
 professional, built with React, Vite, TypeScript, and Tailwind CSS. Deploys as a static
 site on GitHub Pages — no backend required.
 
-Site structure: Hero → About → Services → Dashboards → Personal Project → Experience →
-Skills → Resume → Contact.
+Site structure: Hero (with key figures) → About → Dashboards → Independent project →
+Experience → Capabilities → Contact.
+
+## Design
+
+The site is styled like an analyst's report rather than a SaaS template: warm paper
+background, ink-black type, hairline rules, and a single petrol-blue accent (`#0B7FA8`)
+reserved for data marks, active states, and links. Type roles are fixed:
+
+- **Newsreader** (serif): the name, section titles, and exhibit/role titles
+- **IBM Plex Sans**: body copy, UI, and key figures
+- **IBM Plex Mono**: metadata only (dates, exhibit numbers, sources)
+
+Design tokens live in `tailwind.config.js` (`paper`, `ink`, `rule`, `accent`) and the
+shared component classes in `src/index.css`. There are no gradients, glows, glass cards,
+icon tiles, or entrance animations, and every number on the page comes from the resume
+or a screenshot.
 
 ## Features
 
-- Sticky, responsive navigation with active-section highlighting and a mobile menu
-- Dark, glass/gradient "analytics" visual theme (no gaming/template look)
-- Stakeholder-facing service cards generated from the resume
-- Dashboard portfolio grid with a full keyboard-accessible lightbox (Esc to close,
-  click-outside to close, ←/→ to navigate)
-- Featured personal-project case study (Challenge → Approach → Analysis → Insights →
-  Recommendations)
-- Vertical experience timeline
-- Skills grouped by category (no fabricated proficiency percentages)
-- Resume preview card with a real, downloadable PDF
-- Contact form with a `mailto:` fallback and a Formspree-ready configuration slot
-- Semantic HTML, focus states, alt text, reduced-motion support
+- Sticky navigation with active-section underline, a mobile menu, and a resume download
+- "Measured results" row of resume figures, each labeled with the role it came from
+- Dashboards presented as numbered exhibits, each with period, context, and what it
+  tracks, plus a keyboard-accessible lightbox (Esc closes, ←/→ navigate, focus is
+  trapped and returned to the opener)
+- Independent-project case study (Problem → Data → Approach → Result) with a chart of
+  how the Comp Score is built; the chart is a real HTML table, so it doubles as its own
+  accessible table view
+- Experience entries with result figures set in bold for scanning
+- Capabilities table, toolkit, education, and certifications in one section
+- Contact band with direct links and a form (`mailto:` fallback, Formspree-ready)
+- Semantic HTML, visible focus states, alt text, skip link, reduced-motion support,
+  reserved image dimensions (no layout shift)
 - SEO: meta description, Open Graph/Twitter tags, canonical URL, `Person` structured
   data, `robots.txt`, `sitemap.xml`
 - GitHub Actions workflow that builds and deploys to GitHub Pages on every push to `main`
 
 ## Technology stack
 
-React · Vite · TypeScript · Tailwind CSS · Framer Motion · lucide-react
+React · Vite · TypeScript · Tailwind CSS · lucide-react
 
 ## Project structure
 
@@ -43,8 +59,9 @@ webportfolio/
 │   ├── assets/
 │   │   ├── dashboards/            # dashboard-1.png ... dashboard-4.png
 │   │   └── project/                # project-1.jpg ... project-4.jpg
-│   ├── components/                # Navbar, Footer, Lightbox
-│   ├── sections/                  # Hero, About, Services, Dashboards, ...
+│   ├── components/                # Navbar, Footer, Lightbox, SectionHeader, ScoreChart
+│   ├── lib/                       # emphasizeFigures (bolds result figures)
+│   ├── sections/                  # Hero, About, Dashboards, PersonalProject, ...
 │   ├── data/portfolio.ts          # ALL editable content lives here
 │   ├── types/index.ts
 │   ├── App.tsx
@@ -71,11 +88,12 @@ Almost everything on the site is driven by **`src/data/portfolio.ts`**. You shou
 need to touch component code for routine updates.
 
 - **Personal info, summary, contact links** → `personalInfo`
-- **About copy / highlights** → `aboutParagraphs`, `aboutHighlights`
-- **Service cards** → `services` (icon names come from [lucide.dev](https://lucide.dev);
-  add the icon to the `iconMap` in `src/sections/Services.tsx` if you use a new one)
-- **Dashboard cards** → `dashboardProjects`
-- **Personal project case study** → `personalProject`
+- **Key figures under the hero** → `keyFigures` (keep each `source` accurate)
+- **About copy** → `aboutParagraphs` (the first paragraph is set as the serif lead)
+- **Capabilities table** → `services`
+- **Dashboard exhibits** → `dashboardProjects` (update `width`/`height` if you replace an
+  image, so the page reserves the right space)
+- **Personal project case study** → `personalProject` (`scoreBreakdown` feeds the chart)
 - **Work experience** → `experience`
 - **Skills** → `skillCategories`
 - **Education / certifications** → `education`, `certifications`
@@ -187,10 +205,9 @@ the site).
 
 ## About the featured personal project
 
-The "Gydrenzin — VLR Comp Builder" case study is built from the promotional screenshots
-supplied for this portfolio. It is a data-driven web tool (Valorant team-composition
-scoring against pro match data), not a traditional BI dashboard — it's included to show
-applied data/automation skill outside of employer work. One line in
-`src/data/portfolio.ts` (`personalProject.recommendations`) is left as an editable
-placeholder because the source material didn't include next-step details; fill it in
-with real information before publishing, or remove the field.
+The "Gydrenzin VLR Comp Builder" case study is built from the promotional screenshots
+supplied for this portfolio (`src/assets/project/project-1..4.jpg` are slides 1–4). It is
+a data-driven web tool (Valorant team-composition scoring against VCT data), not a
+traditional BI dashboard; it's included to show applied data and automation skill outside
+of employer work. The score breakdown in the chart (94/100) is read from the Comp Score
+screen on slide 4.

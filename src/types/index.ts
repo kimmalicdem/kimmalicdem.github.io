@@ -3,8 +3,14 @@ export interface NavLink {
   href: string;
 }
 
+/** A headline result from a past role. Every figure must come from the resume. */
+export interface KeyFigure {
+  value: string;
+  label: string;
+  source: string;
+}
+
 export interface Service {
-  icon: string; // lucide-react icon name
   title: string;
   description: string;
   outcome: string;
@@ -28,10 +34,25 @@ export interface ExperienceItem {
 export interface DashboardProject {
   id: string;
   image: string;
+  width: number;
+  height: number;
   title: string;
+  period: string;
   context: string;
   focus: string[];
   tools: string[];
+}
+
+export interface ScoreCategory {
+  category: string;
+  score: number;
+  max: number;
+}
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 export interface PersonalProjectData {
@@ -39,20 +60,25 @@ export interface PersonalProjectData {
   tagline: string;
   problem: string;
   dataSource: string;
-  objectives: string[];
   methodology: string[];
   tools: string[];
-  analysisAreas: string[];
   findings: string[];
-  recommendations: string[];
-  images: { src: string; alt: string }[];
+  scoreBreakdown: ScoreCategory[];
+  images: ProjectImage[];
   liveUrl?: string;
   repoUrl?: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  year: string;
 }
 
 export interface PersonalInfo {
   name: string;
   title: string;
+  specialty: string;
   summary: string;
   email: string;
   phone?: string;

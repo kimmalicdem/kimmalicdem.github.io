@@ -1,119 +1,71 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, Download, Github, Linkedin } from 'lucide-react';
-import { personalInfo, contactConfig } from '../data/portfolio';
+import { ArrowDown, Download } from 'lucide-react';
+import { personalInfo, contactConfig, keyFigures } from '../data/portfolio';
 
-const metrics = [
-  { label: 'Rows analyzed daily', value: '10K+' },
-  { label: 'Manual reporting cut', value: '30%' },
-  { label: 'Fraud loss reduction', value: '40-50%' },
-];
+/** Border classes for a 2-column (mobile) / 4-column (desktop) figure grid. */
+function figureCellClass(i: number) {
+  const mobile = [i % 2 === 1 ? 'border-l pl-5' : 'pr-5', i >= 2 ? 'border-t' : ''];
+  const desktop = ['lg:border-t-0', i > 0 ? 'lg:border-l lg:pl-6' : 'lg:pl-0', 'lg:pr-6'];
+  return [...mobile, ...desktop].join(' ');
+}
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'radial-gradient(650px circle at 15% 20%, rgba(59,130,246,0.16), transparent 55%), radial-gradient(600px circle at 85% 15%, rgba(139,92,246,0.14), transparent 55%)',
-        }}
-      />
-      <div className="section-container grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="section-label">{personalInfo.title}</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight text-white sm:text-5xl">
-            I transform complex business data into dashboards and decisions.
+    <section id="home" className="page pb-8 pt-12 sm:pt-16 lg:pb-10 lg:pt-20">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-8">
+          <h1 className="font-serif text-[clamp(2.75rem,7vw,4.75rem)] font-normal leading-[1.02] tracking-[-0.02em]">
+            Kim Oliver Malicdem
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-slate-300">{personalInfo.summary}</p>
-          <p className="mt-3 text-sm text-accent-400">{contactConfig.availability}</p>
+          <p className="mt-4 text-[19px] text-ink sm:text-xl">
+            {personalInfo.title}
+            <span className="text-ink-muted"> · {personalInfo.specialty}</span>
+          </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-8 max-w-[36rem] text-[1.2rem] leading-[1.6] text-ink-soft sm:text-[1.3rem]">
+            {personalInfo.summary}
+          </p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
             <a href="#dashboards" className="btn-primary">
-              View My Work <ArrowDown size={16} />
+              View dashboards <ArrowDown size={16} aria-hidden="true" />
             </a>
             <a href={personalInfo.resumeUrl} download className="btn-secondary">
-              Download Resume <Download size={16} />
+              Download resume (PDF) <Download size={16} aria-hidden="true" />
             </a>
           </div>
 
-          <div className="mt-6 flex items-center gap-4">
-            {personalInfo.github && (
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-accent-400"
-                aria-label="GitHub profile"
-              >
-                <Github size={20} />
-              </a>
-            )}
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-accent-400"
-              aria-label="LinkedIn profile"
-            >
-              <Linkedin size={20} />
-            </a>
+          <p className="mt-6 max-w-[36rem] text-[15px] text-ink-muted">{contactConfig.availability}</p>
+        </div>
+
+        {personalInfo.photo && (
+          <div className="lg:col-span-4">
+            <img
+              src={personalInfo.photo}
+              alt={`Portrait of ${personalInfo.name}`}
+              width={900}
+              height={968}
+              className="aspect-[4/5] w-full max-w-[15rem] object-cover sm:max-w-[22rem] object-[50%_35%] lg:ml-auto lg:max-w-none"
+            />
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="flex flex-col items-center"
-        >
-          {personalInfo.photo && (
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-accent-500/40 via-accent-violet/30 to-accent-cyan/30 blur-xl"
-              />
-              <img
-                src={personalInfo.photo}
-                alt={`Portrait of ${personalInfo.name}, ${personalInfo.title}`}
-                width={320}
-                height={320}
-                className="relative aspect-square w-56 rounded-3xl border border-white/15 object-cover shadow-2xl sm:w-64"
-              />
-            </div>
-          )}
-
-          <div className="glass-card mt-6 w-full max-w-xs p-5" aria-hidden="true">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Reporting Overview</span>
-              <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-emerald-400">Live</span>
-            </div>
-
-            <div className="mt-4 grid grid-cols-3 gap-2">
-              {metrics.map((m) => (
-                <div key={m.label} className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-center">
-                  <p className="text-lg font-bold text-white">{m.value}</p>
-                  <p className="mt-1 text-[10px] leading-tight text-slate-400">{m.label}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 flex h-16 items-end gap-1.5">
-              {[40, 65, 50, 80, 60, 95, 70].map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 rounded-t bg-gradient-to-t from-accent-500/30 to-accent-400"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        )}
       </div>
+
+      <section aria-labelledby="figures-title" className="mt-16 lg:mt-20">
+        <h2 id="figures-title" className="border-t-2 border-ink pt-3 text-[15px] font-semibold">
+          Measured results
+        </h2>
+        <ul className="mt-2 grid grid-cols-2 border-b border-rule lg:grid-cols-4">
+          {keyFigures.map((figure, i) => (
+            <li key={figure.value} className={`border-rule py-6 ${figureCellClass(i)}`}>
+              <p className="text-[2.25rem] font-semibold leading-none tracking-[-0.02em] sm:text-[2.75rem]">
+                {figure.value}
+              </p>
+              <p className="mt-3 text-[15px] leading-snug text-ink-soft">{figure.label}</p>
+              <p className="meta mt-4">{figure.source}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

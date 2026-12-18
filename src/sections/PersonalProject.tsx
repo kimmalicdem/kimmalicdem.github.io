@@ -1,124 +1,106 @@
-import { useState } from 'react';
-import { ExternalLink, Github, Maximize2 } from 'lucide-react';
-import { personalProject } from '../data/portfolio';
+import { useState, type ReactNode } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { personalProject as project } from '../data/portfolio';
 import Lightbox from '../components/Lightbox';
+import SectionHeader from '../components/SectionHeader';
+import ScoreChart from '../components/ScoreChart';
 
-const stages: { key: keyof typeof personalProject; label: string }[] = [
-  { key: 'objectives', label: 'Challenge' },
-  { key: 'methodology', label: 'Approach' },
-  { key: 'analysisAreas', label: 'Analysis' },
-  { key: 'findings', label: 'Insights' },
-  { key: 'recommendations', label: 'Recommendations' },
-];
+function Row({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-2 border-t border-rule py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+      <dt className="text-[14px] font-semibold">{term}</dt>
+      <dd className="text-[16px] leading-relaxed text-ink-soft">{children}</dd>
+    </div>
+  );
+}
 
 export default function PersonalProject() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const lightboxItems = personalProject.images.map((img) => ({ src: img.src, alt: img.alt }));
+  const lightboxItems = project.images.map((img) => ({ src: img.src, alt: img.alt, title: img.caption }));
+  const liveHost = project.liveUrl?.replace(/^https?:\/\//, '');
 
   return (
-    <section id="personal-project" className="py-24 bg-base-900/40">
-      <div className="section-container">
-        <p className="section-label">Featured Personal Project</p>
-        <h2 className="section-title">{personalProject.title}</h2>
-        <p className="mt-4 max-w-2xl text-slate-300">{personalProject.tagline}</p>
+    <section id="project" aria-labelledby="project-title" className="page py-16 lg:py-20">
+      <SectionHeader titleId="project-title" title="Independent project" intro={<p>{project.tagline}</p>} />
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {personalProject.images.map((img, idx) => (
-            <button
-              key={img.src}
-              type="button"
-              onClick={() => setOpenIndex(idx)}
-              className="group relative overflow-hidden rounded-xl border border-white/10"
-              aria-label={`View full resolution screenshot: ${img.alt}`}
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
-              />
-              <span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition group-hover:bg-black/40 group-hover:opacity-100">
-                <Maximize2 className="text-white" size={24} />
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="glass-card p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-              Project Summary
-            </h3>
-            <dl className="mt-4 space-y-4 text-sm">
-              <div>
-                <dt className="font-medium text-slate-200">Problem</dt>
-                <dd className="mt-1 text-slate-400">{personalProject.problem}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-slate-200">Data Source</dt>
-                <dd className="mt-1 text-slate-400">{personalProject.dataSource}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-slate-200">Tools</dt>
-                <dd className="mt-2 flex flex-wrap gap-2">
-                  {personalProject.tools.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {personalProject.liveUrl && (
-                <a
-                  href={personalProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  View Live Project <ExternalLink size={16} />
-                </a>
-              )}
-              {personalProject.repoUrl && (
-                <a
-                  href={personalProject.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  View Repository <Github size={16} />
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-5">
-            {stages.map((stage) => {
-              const items = personalProject[stage.key] as string[];
-              return (
-                <div key={stage.label} className="glass-card p-5">
-                  <h4 className="text-sm font-semibold text-accent-400">{stage.label}</h4>
-                  <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-slate-300">
-                    {items.map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+      <div className="mt-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 lg:mt-16">
+        <h3 className="font-serif text-[2rem] font-normal leading-tight">{project.title}</h3>
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[15px]">
+          <span className="text-ink-muted">{project.tools.join(' · ')}</span>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+              {liveHost} <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+              Source code <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
+
+      <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <dl className="border-b border-rule lg:col-span-7">
+          <Row term="Problem">{project.problem}</Row>
+          <Row term="Data">{project.dataSource}</Row>
+          <Row term="Approach">
+            <ol className="list-decimal space-y-2 pl-5 marker:text-ink-muted">
+              {project.methodology.map((step) => (
+                <li key={step} className="pl-1">
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </Row>
+          <Row term="Result">
+            <ul className="space-y-2">
+              {project.findings.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </Row>
+        </dl>
+
+        <div className="lg:col-span-5 lg:border-t lg:border-rule lg:pt-5">
+          <ScoreChart rows={project.scoreBreakdown} />
+          <p className="meta mt-3">Source: Comp Score screen, shown in screen 4 below.</p>
+        </div>
+      </div>
+
+      <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {project.images.map((img, i) => (
+          <li key={img.src}>
+            <figure>
+              <button
+                type="button"
+                onClick={() => setOpenIndex(i)}
+                className="block w-full cursor-zoom-in bg-ink"
+                aria-label={`Enlarge screen ${i + 1}: ${img.caption}`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  width={720}
+                  height={1280}
+                  loading="lazy"
+                  className="h-auto w-full transition-opacity hover:opacity-90"
+                />
+              </button>
+              <figcaption className="mt-2.5 flex gap-2 text-[14px] text-ink-soft">
+                <span className="font-mono text-[13px] text-ink-muted">{i + 1}</span>
+                {img.caption}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
 
       {openIndex !== null && (
         <Lightbox
           items={lightboxItems}
           index={openIndex}
+          noun="Screen"
           onClose={() => setOpenIndex(null)}
           onNavigate={setOpenIndex}
         />

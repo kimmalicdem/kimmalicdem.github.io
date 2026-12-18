@@ -5,45 +5,64 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-base-950 text-slate-200 antialiased;
-    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-accent-track text-ink;
   }
   :focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid #0b7fa8;
     outline-offset: 3px;
-    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #6cc3e3;
   }
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 }
 
 @layer components {
-  .section-container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10;
   }
-  .section-label {
-    @apply text-sm font-semibold tracking-widest uppercase text-accent-400;
+  /* Small metadata: dates, exhibit numbers, sources. Never used for body copy. */
+  .meta {
+    @apply font-mono text-[13px] leading-snug text-ink-muted;
   }
-  .section-title {
-    @apply mt-2 text-3xl sm:text-4xl font-bold text-white;
-  }
-  .glass-card {
-    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm shadow-glow;
+  .btn {
+    @apply inline-flex h-11 items-center gap-2 rounded-[3px] px-5 text-[15px] font-medium transition-colors;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-400;
+    @apply btn bg-ink text-paper hover:bg-[#2B2F34];
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10;
+    @apply btn border border-ink/70 text-ink hover:bg-ink hover:text-paper;
+  }
+  .text-link {
+    @apply text-accent-ink underline decoration-accent-ink/35 decoration-1 underline-offset-[3px] transition-colors hover:decoration-accent-ink;
   }
 }
