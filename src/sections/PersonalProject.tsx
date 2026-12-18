@@ -4,7 +4,7 @@ import { personalProject as project } from '../data/portfolio';
 import Lightbox from '../components/Lightbox';
 import SectionHeader from '../components/SectionHeader';
 import ScoreChart from '../components/ScoreChart';
-import { delay } from '../lib/useReveal';
+import Slideshow from '../components/Slideshow';
 
 function Row({ term, children }: { term: string; children: ReactNode }) {
   return (
@@ -65,43 +65,24 @@ export default function PersonalProject() {
 
         <div className="lg:col-span-5 lg:border-t lg:border-rule lg:pt-5">
           <ScoreChart rows={project.scoreBreakdown} />
-          <p className="meta mt-3">Source: Comp Score screen, shown in screen 4 below.</p>
+          <p className="meta mt-3">Source: Comp score screen, 18 Dec 2026. Scores move as ranked data updates.</p>
         </div>
       </div>
 
-      <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-        {project.images.map((img, i) => (
-          <li key={img.src}>
-            <figure data-reveal="rise" style={delay(i * 70)}>
-              <button
-                type="button"
-                onClick={() => setOpenIndex(i)}
-                className="lift-trigger block w-full cursor-zoom-in"
-                aria-label={`Enlarge screen ${i + 1}: ${img.caption}`}
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  width={720}
-                  height={1280}
-                  loading="lazy"
-                  className="lift h-auto w-full bg-ink"
-                />
-              </button>
-              <figcaption className="mt-2.5 flex gap-2 text-[14px] text-ink-soft">
-                <span className="font-mono text-[13px] text-ink-muted">{i + 1}</span>
-                {img.caption}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-14 lg:mt-16">
+        <Slideshow
+          slides={project.images}
+          label={`${project.title} walkthrough`}
+          paused={openIndex !== null}
+          onOpen={setOpenIndex}
+        />
+      </div>
 
       {openIndex !== null && (
         <Lightbox
           items={lightboxItems}
           index={openIndex}
-          noun="Screen"
+          noun="Slide"
           onClose={() => setOpenIndex(null)}
           onNavigate={setOpenIndex}
         />

@@ -1,6 +1,6 @@
 /*
  * All motion on the site lives in this file. It is deliberately quiet: things
- * settle in once, the chart draws itself, and controls answer the pointer.
+ * settle in once, the chart draws itself, slides slide, and controls answer the pointer.
  *
  * Hidden starting states exist only on screen, only when the visitor has not asked
  * for reduced motion, and only once useReveal() has run, so content is never lost
@@ -38,6 +38,11 @@
   from {
     opacity: 0;
     transform: scale(0.985);
+  }
+}
+@keyframes slide-timer {
+  from {
+    transform: scaleX(0);
   }
 }
 @keyframes timeline-fill {
@@ -105,6 +110,14 @@
     transform: none;
   }
 
+  /* Project slideshow: this line is the clock. Slideshow.tsx advances when it ends. */
+  .slide-timer {
+    animation: slide-timer 7s linear;
+  }
+  .slide-timer[data-held='true'] {
+    animation-play-state: paused;
+  }
+
   /* The rail fills, and each dot switches on, as it passes 60% of the viewport. */
   @supports (animation-timeline: view()) {
     .timeline-fill {
@@ -165,6 +178,25 @@
   }
   .showcase-panel[data-state='after'] {
     transform: translateY(16px);
+  }
+}
+
+/* The slideshow has its own controls, so the native scrollbar is redundant. */
+.slideshow-track {
+  scrollbar-width: none;
+}
+.slideshow-track::-webkit-scrollbar {
+  display: none;
+}
+/* On paper there is no sliding: lay every slide out in a grid. */
+@media print {
+  .slideshow-track {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    aspect-ratio: auto;
+    overflow: visible;
+    background: none;
   }
 }
 

@@ -20,7 +20,7 @@ export default function ScoreChart({ rows }: ScoreChartProps) {
       <caption className="pb-4 text-left">
         <span className="block text-[16px] font-semibold text-ink">How the Comp Score is built</span>
         <span className="mt-1 block text-[14px] leading-snug text-ink-muted">
-          Points available per category (track) and the demo composition’s score (fill).
+          Points available per category (track) and what FNATIC’s Bind lineup scored (fill).
         </span>
       </caption>
       <thead>
@@ -78,7 +78,7 @@ export default function ScoreChart({ rows }: ScoreChartProps) {
           <th scope="row" className="py-3 pr-3 text-left font-semibold">
             Comp Score
           </th>
-          <td className="py-3 text-[14px] text-ink-muted">Grade S, “Tournament Ready”</td>
+          <td className="py-3 text-[14px] text-ink-muted">Grade S, “Tournament ready”</td>
           <td className="py-3 pl-3 text-right font-semibold tabular-nums">{total}</td>
           <td className="py-3 pl-3 text-right tabular-nums text-ink-muted">{totalMax}</td>
         </tr>

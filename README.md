@@ -29,8 +29,10 @@ Motion is kept quiet and lives in one file, `src/motion.css`, with no animation 
 - Dashboards pin on larger screens and change one exhibit per scroll step
   (`src/lib/usePinnedSteps.ts`); on phones and short windows they stack as a normal list.
   Adjust `--step` in `.showcase` to change how much scrolling each exhibit takes
+- The project walkthrough is a slideshow (`src/components/Slideshow.tsx`): it plays through once
+  while on screen, pauses on hover or focus, and stops as soon as the visitor takes over
 - The Comp Score bars grow to their value, and the Experience rail fills as you read
-- Hover and focus: exhibits lift slightly, icons lean the way the link goes
+- Hover and focus: dashboards lift slightly, icons lean the way the link goes
 
 Scrolling is never hijacked. With reduced motion, in print, or if the script fails, all
 content is shown in its final state.
@@ -71,7 +73,7 @@ webportfolio/
 ├── src/
 │   ├── assets/
 │   │   ├── dashboards/            # dashboard-1.png ... dashboard-4.png
-│   │   └── project/                # project-1.jpg ... project-4.jpg
+│   │   └── project/                # app screenshots, 1920×1200 WebP
 │   ├── components/                # Navbar, Footer, Lightbox, SectionHeader, ScoreChart
 │   ├── lib/                       # emphasizeFigures (bolds result figures)
 │   ├── sections/                  # Hero, About, Dashboards, PersonalProject, ...
@@ -122,7 +124,8 @@ Replace `public/resume.pdf` with your updated file (keep the filename, or update
 
 - Dashboards: replace the files in `src/assets/dashboards/` (keep the same filenames, or
   update the imports at the top of `src/data/portfolio.ts`)
-- Personal project: replace the files in `src/assets/project/`
+- Personal project: replace the files in `src/assets/project/` (16:10 works best), then update
+  the captions and descriptions in `personalProject.images`
 
 Images are imported as ES modules so Vite fingerprints and optimizes them automatically
 for production — do not reference them as raw string paths.
@@ -201,7 +204,7 @@ base: '/',
 - [x] `npm run build` succeeds with no TypeScript errors
 - [x] GitHub Pages asset paths resolve under `/`
 - [x] Resume downloads from `public/resume.pdf`
-- [x] All four dashboard images and four personal-project images load
+- [x] All four dashboard images and eight project slides load
 - [x] Image lightbox opens, zooms via full-resolution view, closes on Escape/outside
       click, and supports previous/next navigation
 - [x] Mobile navigation menu opens/closes and links scroll to sections
@@ -218,9 +221,9 @@ the site).
 
 ## About the featured personal project
 
-The "Gydrenzin VLR Comp Builder" case study is built from the promotional screenshots
-supplied for this portfolio (`src/assets/project/project-1..4.jpg` are slides 1–4). It is
-a data-driven web tool (Valorant team-composition scoring against VCT data), not a
-traditional BI dashboard; it's included to show applied data and automation skill outside
-of employer work. The score breakdown in the chart (94/100) is read from the Comp Score
-screen on slide 4.
+The "Gyd's VLR Comp Builder" case study uses screenshots captured from the live app
+(<https://vlrcompbuilder.vercel.app>) on 18 Dec 2026. It is a data-driven web tool (Valorant
+team-composition scoring against ranked and pro match data), not a traditional BI dashboard;
+it's included to show applied data and automation skill outside of employer work. The score
+breakdown in the chart (90/100) is FNATIC's Bind lineup as shown on the first slide. The app
+refreshes its stats daily, so the live score can differ from the screenshot.

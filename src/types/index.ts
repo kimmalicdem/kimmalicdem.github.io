@@ -52,7 +52,10 @@ export interface ScoreCategory {
 export interface ProjectImage {
   src: string;
   alt: string;
+  /** Feature name, shown in the slideshow list. */
   caption: string;
+  /** One or two sentences on what the feature does. */
+  description: string;
 }
 
 export interface PersonalProjectData {

@@ -15,10 +15,14 @@ import dashboard2 from '../assets/dashboards/dashboard-2.png';
 import dashboard3 from '../assets/dashboards/dashboard-3.png';
 import dashboard4 from '../assets/dashboards/dashboard-4.png';
 
-import project1 from '../assets/project/project-1.jpg';
-import project2 from '../assets/project/project-2.jpg';
-import project3 from '../assets/project/project-3.jpg';
-import project4 from '../assets/project/project-4.jpg';
+import compScore from '../assets/project/comp-score.webp';
+import nextPick from '../assets/project/next-pick.webp';
+import proComps from '../assets/project/pro-comps.webp';
+import presets from '../assets/project/presets.webp';
+import metaTiers from '../assets/project/meta-tiers.webp';
+import metaTable from '../assets/project/meta-table.webp';
+import savedComps from '../assets/project/saved.webp';
+import shareCard from '../assets/project/share-card.webp';
 
 import profilePhoto from '../assets/profile/profile.jpg';
 
@@ -232,62 +236,99 @@ export const dashboardProjects: DashboardProject[] = [
 /**
  * ---------------------------------------------------------------------------
  * FEATURED PERSONAL PROJECT
- * Content is based directly on what is shown in the supplied screenshots
- * (src/assets/project/project-1..4.jpg are slides 1-4 of the promo set).
+ * Content is based on the live app and its public repo (README), checked 18 Dec 2026.
  * ---------------------------------------------------------------------------
  */
 export const personalProject: PersonalProjectData = {
-  title: 'Gydrenzin VLR Comp Builder',
+  title: 'Gyd’s VLR Comp Builder',
   tagline:
-    'A free web tool that scores Valorant team compositions against real VCT data, built outside of employer work.',
+    'A free web tool that scores Valorant team compositions against ranked and pro match data, built outside of employer work.',
   problem:
     'Competitive and casual Valorant teams often pick compositions by instinct rather than by checking how those agent combinations actually perform at a high level.',
   dataSource:
-    'Win rates and pick rates from current VCT map-pool ranked play, plus professional team compositions from VCT Masters London. Stats refresh on demand during the season.',
+    'Ranked win and pick rates per map from MetaBot.GG, and pro lineups with match records from vlr.gg. Stats, lineups, and the map pool refresh automatically every day.',
   methodology: [
-    'Collect and structure agent win-rate and pick-rate data by map and role.',
-    'Build a scoring model that weights role balance, map fit, agent synergy, utility coverage, and attack and defense strength.',
-    'Convert the result into a 0–100 Comp Score with a letter grade and a per-category breakdown.',
-    'Rank agents into S–C tiers for each map by blending win rate, pick rate, and each agent’s map profile.',
-    'Add suggestion logic that recommends a fitting agent when a composition is incomplete.',
+    'Collect agent win rates, pick rates, and pro match results with a daily Python job.',
+    'Score each lineup out of 100 on role balance, map fit, agent synergy, utility coverage, and attack and defense strength.',
+    'Subtract up to 20 points for gaps, such as a missing role, and show each penalty next to the letter grade.',
+    'Rank agents into S–C tiers for each map from win rate, relative pick rate, and map fit.',
+    'Suggest the next pick for an incomplete lineup, with the reasons for and against it.',
   ],
-  tools: ['Python', 'SQL', 'Web scraping', 'Data automation'],
+  tools: ['Python', 'Web scraping', 'GitHub Actions', 'Next.js'],
   findings: [
-    'Meta tiers are generated per map rather than as one global list, because agent strength shifts significantly from map to map.',
-    'Released as a free public tool: no login is needed to build and score a composition.',
+    'Agent strength shifts sharply by map, so tiers are set per map. On 18 Dec 2026, Brimstone was C tier on Abyss (40.0% win rate) and S tier on Bind (54.4%).',
+    'The in-browser scoring engine matched the Python version on 3,000 random lineups with zero mismatches.',
+    'Released as a free public tool: no login is needed to build, score, or save a composition.',
   ],
-  // From the Comp Score screen (slide 4): the demo composition scores 94/100, grade S.
+  // From the Comp score slide: FNATIC's Bind lineup scores 90/100, grade S (18 Dec 2026).
   scoreBreakdown: [
     { category: 'Role balance', score: 25, max: 25 },
-    { category: 'Map fit', score: 20, max: 20 },
+    { category: 'Map fit', score: 16, max: 20 },
     { category: 'Agent synergy', score: 17, max: 20 },
     { category: 'Utility coverage', score: 15, max: 15 },
     { category: 'Attack strength', score: 10, max: 10 },
     { category: 'Defense strength', score: 7, max: 10 },
   ],
+  // Captured from the live app on 18 Dec 2026, in slideshow order.
   images: [
     {
-      src: project1,
-      alt: 'Promo slide introducing Gydrenzin VLR Comp Builder, a free comp builder powered by real VCT pro data',
-      caption: 'Landing',
+      src: compScore,
+      caption: 'Comp score',
+      description:
+        'Pick a map and five agents. The lineup is scored out of 100 across six categories and given a letter grade.',
+      alt: 'Builder page for the map Bind with five agents picked, scoring 90 out of 100, grade S, with a bar for each of the six categories',
     },
     {
-      src: project2,
-      alt: 'Comp Builder screen: pick five agents for a map and get a 0–100 Comp Score with a six-part breakdown',
-      caption: 'Comp builder',
+      src: nextPick,
+      caption: 'Next-pick suggestions',
+      description:
+        'While slots are open, it names what the lineup is missing and suggests up to three agents, with reasons for and against.',
+      alt: 'Builder page with three agents picked, showing a 6-point penalty for no Sentinel and suggesting Cypher, Sage, or Deadlock with reasons',
     },
     {
-      src: project3,
-      alt: 'Meta Tracker screen showing S-tier through C-tier agent rankings for a map, with win and pick rates',
-      caption: 'Meta tracker',
+      src: proComps,
+      caption: 'Pro lineups',
+      description:
+        'The best pro lineups on each map from the last 120 days, with win–loss records and links to the match videos.',
+      alt: 'Pro comps tab for Bind listing FNATIC, All Gamers, Team Vitality, and Sentinels lineups with records, and FNATIC match videos expanded',
     },
     {
-      src: project4,
-      alt: 'Comp Score card showing 94, grade S, Tournament Ready, with scores for each of the six categories',
-      caption: 'Score and share',
+      src: presets,
+      caption: 'Playstyle presets',
+      description:
+        'Ready-made lineups by playstyle, built from the strongest ranked agents on the map and already scored.',
+      alt: 'Presets tab for Bind with four playstyle lineups, such as Meta Standard and Double Initiator, each with its score',
+    },
+    {
+      src: metaTiers,
+      caption: 'Meta tier list',
+      description: 'All 30 agents ranked from S to C on each map, with win rate and pick rate. Filter by role or search.',
+      alt: 'Tier list for Bind with agents grouped into S, A, B, and C rows, each showing win rate and pick rate',
+    },
+    {
+      src: metaTable,
+      caption: 'Meta table',
+      description:
+        'The same data as a sortable table. Win rate is drawn as distance from 50%, next to pick rate and a composite score.',
+      alt: 'Sortable table for Bind with tier, agent, role, win rate, pick rate, and score columns, with bars for win rate and pick rate',
+    },
+    {
+      src: savedComps,
+      caption: 'Saved lineups',
+      description:
+        'Lineups save in the browser with no account. Each can be reopened, copied as a code, or backed up to a file.',
+      alt: 'Saved comps page listing three Bind lineups with their grades and scores, plus import and export buttons',
+    },
+    {
+      src: shareCard,
+      caption: 'Share card and codes',
+      description:
+        'A finished lineup exports as an image, or travels as a short code or link that reopens it in the builder.',
+      alt: 'Exported image of a Bind lineup showing the five agents, a score of 90 with grade S, the six category bars, and the share code',
     },
   ],
   liveUrl: 'https://vlrcompbuilder.vercel.app',
+  repoUrl: 'https://github.com/kimmalicdem/valorant_comp_builder',
 };
 
 /**
